@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * GLOBAL STYLES - index.css
+ * 
+ * This file contains all the global styles and design system definitions for SkillBuddy.
+ * It defines colors, gradients, shadows, and other design tokens that are used throughout the app.
+ * 
+ * IMPORTANT: All colors MUST be in HSL format for consistency and theme switching.
+ * 
+ * Structure:
+ * 1. Tailwind CSS imports (base utility classes)
+ * 2. Design system color definitions (:root for light theme, .dark for dark theme)
+ * 3. Custom design tokens (gradients, shadows, transitions)
+ * 4. Base element styling
+ */
+
+@layer base {
+  /* 
+   * LIGHT THEME COLOR DEFINITIONS
+   * 
+   * These CSS custom properties (variables) define all the colors used in our app.
+   * The format is: --variable-name: hue saturation lightness;
+   * Example: --primary: 217 91% 60%; creates a blue color
+   */
+  :root {
+    /* BACKGROUND COLORS: Main page and content backgrounds */
+    --background: 248 250 252%;        /* Very light blue-gray for main background */
+    --foreground: 226 29% 19%;         /* Dark blue-gray for main text color */
+
+    /* CARD COLORS: For cards, panels, and elevated surfaces */
+    --card: 0 0% 100%;                 /* Pure white for card backgrounds */
+    --card-foreground: 226 29% 19%;    /* Dark text on cards */
+
+    /* POPOVER COLORS: For dropdown menus and tooltips */
+    --popover: 0 0% 100%;              /* White background for popovers */
+    --popover-foreground: 226 29% 19%; /* Dark text in popovers */
+
+    /* PRIMARY COLORS: Main brand color (blue) used for buttons and highlights */
+    --primary: 217 91% 60%;            /* Bright blue - main brand color */
+    --primary-foreground: 0 0% 100%;   /* White text on primary blue */
+    --primary-hover: 217 91% 55%;      /* Slightly darker blue for hover states */
+
+    /* SECONDARY COLORS: Secondary brand color (green) for variety */
+    --secondary: 158 64% 52%;          /* Teal green - secondary brand color */
+    --secondary-foreground: 0 0% 100%; /* White text on secondary green */
+    --secondary-hover: 158 64% 47%;    /* Darker green for hover states */
+
+    /* MUTED COLORS: For subtle backgrounds and secondary text */
+    --muted: 240 10% 96%;              /* Very light gray for subtle backgrounds */
+    --muted-foreground: 226 16% 50%;   /* Medium gray for secondary text */
+
+    /* ACCENT COLORS: For highlighting and call-to-action elements */
+    --accent: 158 64% 52%;             /* Teal green accent (same as secondary) */
+    --accent-foreground: 0 0% 100%;    /* White text on accent color */
+
+    /* DESTRUCTIVE COLORS: For error states and dangerous actions */
+    --destructive: 0 84% 60%;          /* Red for errors and delete buttons */
+    --destructive-foreground: 0 0% 100%; /* White text on red background */
+
+    /* INTERFACE COLORS: For borders, inputs, and focus states */
+    --border: 226 13% 91%;             /* Light gray for borders and dividers */
+    --input: 226 13% 91%;              /* Light gray for input field borders */
+    --ring: 217 91% 60%;               /* Blue focus ring around interactive elements */
+
+    /* BORDER RADIUS: Standard rounded corner size used throughout the app */
+    --radius: 0.75rem;                 /* 12px rounded corners for a modern look */
+
+    /* 
+     * CUSTOM DESIGN TOKENS
+     * These are special design elements that make SkillBuddy look unique and polished
+     */
+    
+    /* GRADIENTS: Beautiful color transitions used for buttons and highlights */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(158 64% 52%)); /* Blue to green gradient */
+    --gradient-subtle: linear-gradient(180deg, hsl(248 250 252% / 0.8), hsl(0 0% 100%)); /* Subtle background fade */
+    
+    /* SHADOWS: Depth and elevation effects for cards and buttons */
+    --shadow-soft: 0 4px 20px -4px hsl(217 91% 60% / 0.15);    /* Soft blue shadow for primary elements */
+    --shadow-card: 0 2px 12px -2px hsl(226 29% 19% / 0.08);    /* Subtle shadow for cards */
+    
+    /* TRANSITIONS: Smooth animations for interactions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing for hover effects */
+
+    /* 
+     * SIDEBAR-SPECIFIC COLORS
+     * Special color definitions for the navigation sidebar component
+     */
+    --sidebar-background: 0 0% 98%;        /* Very light gray for sidebar background */
+    --sidebar-foreground: 240 5.3% 26.1%; /* Dark gray for sidebar text */
+    --sidebar-primary: 240 5.9% 10%;       /* Very dark for primary sidebar elements */
+    --sidebar-primary-foreground: 0 0% 98%; /* Light text on dark sidebar elements */
+    --sidebar-accent: 240 4.8% 95.9%;      /* Light gray for sidebar accents */
+    --sidebar-accent-foreground: 240 5.9% 10%; /* Dark text on light sidebar accents */
+    --sidebar-border: 220 13% 91%;         /* Light gray for sidebar borders */
+    --sidebar-ring: 217.2 91.2% 59.8%;    /* Blue focus ring in sidebar */
+  }
+
+  /* 
+   * DARK THEME COLOR DEFINITIONS
+   * 
+   * These colors are used when the user switches to dark mode.
+   * They provide good contrast and readability in low-light conditions.
+   */
+  .dark {
+    /* DARK THEME BACKGROUNDS: Dark colors for main surfaces */
+    --background: 222.2 84% 4.9%;      /* Very dark blue-gray for main background */
+    --foreground: 210 40% 98%;         /* Very light gray/white for main text */
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+/**
+ * BASE ELEMENT STYLING
+ * 
+ * This section applies our design system colors to basic HTML elements
+ */
+@layer base {
+  /* Apply border color to all elements */
+  * {
+    @apply border-border;  /* Use our design system border color */
+  }
+
+  /* Style the main body element */
+  body {
+    @apply bg-background text-foreground font-sans antialiased;  /* Use our design system background and text colors */
+  }
+
+  /* Professional Typography System */
+  h1 {
+    @apply text-3xl font-bold tracking-tight text-foreground;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold tracking-tight text-foreground;
+  }
+
+  h3 {
+    @apply text-xl font-semibold text-foreground;
+  }
+
+  h4 {
+    @apply text-lg font-medium text-foreground;
+  }
+
+  h5 {
+    @apply text-base font-medium text-foreground;
+  }
+
+  h6 {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  p {
+    @apply text-base leading-relaxed text-foreground;
+  }
+
+  small {
+    @apply text-sm text-muted-foreground;
+  }
+
+  /* Professional spacing and layout improvements */
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Enhanced card styling */
+  .card {
+    @apply rounded-xl border border-border/50 bg-card/50 backdrop-blur-sm shadow-sm;
+  }
+
+  /* Professional button base styles */
+  .btn-base {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Enhanced input styling */
+  .input-base {
+    @apply rounded-lg border border-input bg-background px-3 py-2 text-sm ring-offset-background transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Professional spacing utilities */
+  .section-spacing {
+    @apply py-8 sm:py-12 lg:py-16;
+  }
+
+  .content-spacing {
+    @apply space-y-6;
+  }
+
+  .card-spacing {
+    @apply p-6;
+  }
+
+  /* Enhanced focus states for accessibility */
+  .focus-visible {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+
+  /* Professional scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted/30;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/50;
+  }
+
+  /* Chatbot-specific animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(180deg);
+    }
+  }
+
+  @keyframes gentle-pulse {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.05);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-gentle-pulse {
+    animation: gentle-pulse 4s ease-in-out infinite;
+  }
+}
